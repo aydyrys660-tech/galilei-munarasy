@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Галилей мұнарасы — еркін түсуді зерттейтін виртуалды зертхана</title>
+<meta name="claude:search" content="Еркін түсу қозғалысын зерттеуге арналған қазақ тіліндегі виртуалды физика зертханасы. Пайдаланушы биіктікті, планетаны және денені таңдап, түсу уақыты мен жылдамдығын өлшейді, h(t), v(t) графиктерін көреді, g-ны есептеп, тест тапсырады. Түнгі ғарыштық көрініс, Пиза мұнарасынан шар түсетін анимация. Free fall virtual lab, physics simulation.">
+<meta name="description" content="Еркін түсу қозғалысын зерттеуге арналған виртуалды тәжірибе: симуляция, графиктер, g-ны анықтау, Excel-ге экспорт, тест.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" data-go="home" aria-label="Басты бет">
+      <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><line x1="5" y1="1" x2="5" y2="33" stroke="#1C2E6B" stroke-width="2"/><g fill="#E4572E"><circle cx="17" cy="3" r="2.6" opacity=".35"/><circle cx="17" cy="6.5" r="2.6" opacity=".5"/><circle cx="17" cy="13" r="2.6" opacity=".65"/><circle cx="17" cy="21.5" r="2.6" opacity=".8"/><circle cx="17" cy="31" r="2.8"/></g></svg>
+      <span>Галилей мұнарасы</span>
+    </button>
+    <nav class="tabs" aria-label="Бөлімдер">
+      <button data-go="home">Басты</button>
+      <button data-go="theory">Теория</button>
+      <button data-go="lab">Зертхана</button>
+      <button data-go="journal">Өлшеу журналы</button>
+      <button data-go="work">Зертханалық жұмыс</button>
+      <button data-go="quiz">Тест</button>
+      <button data-go="about">Жоба туралы</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home">
+  <div class="hero-scene">
+    <canvas id="heroCv" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <div class="inner">
+        <div class="kicker">Еркін түсуді зерттейтін виртуалды зертхана</div>
+        <h1><span class="ln"><span>Галилей</span></span><span class="ln"><span>мұнарасынан</span></span><span class="ln"><span>шар тастап көр</span></span></h1>
+        <p class="lead">Биіктікті, планетаны және денені таңда. Ауаны сорып алып, қауырсын мен болат шардың қатар түскенін көр. Әр тәжірибе кестеге жазылады, ал сен еркін түсу үдеуін өзің есептейсің.</p>
+        <div class="btns">
+          <button class="btn primary" data-go="lab">Тәжірибені бастау</button>
+          <button class="btn" data-go="theory">Теорияны оқу</button>
+        </div>
+      </div>
+    </div>
+    <div class="hud" aria-hidden="true">
+      <div><small>уақыт</small><b id="hudT">0,00 с</b></div>
+      <div><small>биіктік</small><b id="hudH">56,0 м</b></div>
+      <div><small>жылдамдық</small><b id="hudV">0,0 м/с</b></div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b class="num">9,81 м/с²</b><span>Жер бетіндегі еркін түсу үдеуі. Әр секунд сайын жылдамдық 9,81 м/с-қа артады.</span></div>
+    <div class="fact"><b class="num">1 : 3 : 5 : 7</b><span>Тең уақыт аралықтарында жүрілген жолдардың қатынасы — Галилейдің тақ сандар заңы.</span></div>
+    <div class="fact"><b class="num">1971</b><span>Аполлон-15 ғарышкері Айда балға мен қауырсынды қатар тастады. Екеуі бір мезгілде түсті.</span></div>
+  </div>
+
+  <div class="howto">
+    <button data-go="theory"><span class="n">01</span><h4>Теорияны қайтала</h4><p>Формулалар, Галилей мен Ньютон тәжірибелері, ауа кедергісі, есеп шығарғыш.</p></button>
+    <button data-go="lab"><span class="n">02</span><h4>Тәжірибе жаса</h4><p>Бес планетада бес түрлі денені түсіріп, h(t) және v(t) графиктерін бақыла.</p></button>
+    <button data-go="journal"><span class="n">03</span><h4>Нәтижені өңде</h4><p>Журнал g-ны есептеп, h(t²) графигін тұрғызады. Кестені Excel-ге жүкте.</p></button>
+    <button data-go="quiz"><span class="n">04</span><h4>Өзіңді тексер</h4><p>Түсіндірмесі бар 12 сұрақтық тест.</p></button>
+  </div>
+</section>
+
+<!-- ============ THEORY ============ -->
+<section class="view" id="view-theory">
+  <h2>Еркін түсу теориясы</h2>
+  <div class="theory-grid">
+    <div class="sheet prose">
+      <h3 style="margin-top:0">Анықтама</h3>
+      <p><b>Еркін түсу</b> — денеге тек ауырлық күші әсер еткендегі қозғалыс. Ауаның кедергісі ескерілмесе, барлық дене массасына, пішініне және затына қарамастан бірдей үдеумен түседі. Бұл үдеу <b>еркін түсу үдеуі</b> деп аталады және <span class="f">g</span> әрпімен белгіленеді. Жер бетінде g ≈ 9,81 м/с², есептерде көбіне 10 м/с² деп алынады.</p>
+      <p>Бастапқы жылдамдығы нөлге тең еркін түсу — бірқалыпты үдемелі қозғалыстың дербес жағдайы. Сондықтан оның барлық формуласы үдемелі қозғалыс формулаларынан a = g деп алғанда шығады.</p>
+
+      <h3>Негізгі формулалар (v₀ = 0)</h3>
+      <table class="formula-table">
+        <tr><th>Шама</th><th>Формула</th><th>Түсініктеме</th></tr>
+        <tr><td>Жылдамдық</td><td class="f">v = g·t</td><td>Әр секунд сайын жылдамдық g-ға артады</td></tr>
+        <tr><td>Жүрілген жол</td><td class="f">h = g·t²/2</td><td>Жол уақыттың квадратына пропорционал</td></tr>
+        <tr><td>Түсу уақыты</td><td class="f">t = √(2h/g)</td><td>H биіктіктен жерге дейін</td></tr>
+        <tr><td>Соғылу жылдамдығы</td><td class="f">v = √(2gh)</td><td>Уақытсыз формула</td></tr>
+        <tr><td>Үдеуді тәжірибеден табу</td><td class="f">g = 2h/t²</td><td>Зертханада осы формуламен есептейміз</td></tr>
+      </table>
+
+      <h3>Тақ сандар заңы</h3>
+      <p>Бірінші секундта дене g/2 ≈ 4,9 м жол жүреді, екіншісінде — 3 есе көп, үшіншісінде — 5 есе көп. Тең уақыт аралықтарында жүрілген жолдар 1 : 3 : 5 : 7 … тақ сандар сияқты қатынаста болады. Басты беттегі стробоскоптық сурет дәл осыны көрсетеді.</p>
+
+      <h3>Тарих: Аристотельден Галилейге</h3>
+      <p>Аристотель ауыр дене жеңіл денеден тез түседі деп есептеген. XVI ғасырдың соңында Галилео Галилей көлбеу жазықтықпен тәжірибелер жасап, үдеудің массаға тәуелсіз екенін және жолдың уақыт квадратына пропорционал екенін көрсетті. Пиза мұнарасынан шарлар тастағаны туралы әңгіме аңыз болуы мүмкін, бірақ ойдың өзі дұрыс.</p>
+      <p>Исаак Ньютон ауасы сорылған шыны түтікте (<b>Ньютон түтігі</b>) қауырсын мен тиын бірдей түсетінін көрсетті. 1971 жылы Аполлон-15 ғарышкері Дэвид Скотт Айдың бетінде балға мен сұңқар қауырсынын бір мезгілде жіберді — екеуі қатар түсті. Зертханадағы «Салыстыру» режимі осы тәжірибені қайталайды.</p>
+
+      <h3>Ауаның кедергісі және шекті жылдамдық</h3>
+      <p>Нақты ауада қозғалған денеге кедергі күші әсер етеді: <span class="f">F<sub>к</sub> = ½·ρ·C·S·v²</span>, мұндағы ρ — ауа тығыздығы, C — пішінге тәуелді коэффициент, S — көлденең қима ауданы. Жылдамдық артқан сайын кедергі өседі. Кедергі ауырлық күшіне теңескенде үдеу нөлге айналып, дене тұрақты <b>шекті жылдамдықпен</b> түседі:</p>
+      <span class="f bigf">v<sub>шек</sub> = √(2mg / (ρ·C·S))</span>
+      <p>Сондықтан қауырсын мен парашютші баяу түседі, ал ауыр, ықшам болат шар вакуумдағыдай дерлік қозғалады.</p>
+    </div>
+
+    <div>
+      <div class="sheet">
+        <h3>Планеталардағы g</h3>
+        <p class="muted" style="font-size:.94rem">Зертханада осы бес аспан денесін таңдауға болады.</p>
+        <div class="planets" id="planetBars"></div>
+      </div>
+
+      <div class="sheet calc" style="margin-top:18px">
+        <h3>Есеп шығарғыш</h3>
+        <p class="muted" style="font-size:.94rem;margin-bottom:4px">Бір шаманы енгізсең, қалғандары қадам-қадаммен есептеледі (v₀ = 0, ауа ескерілмейді).</p>
+        <label for="cKind">Берілгені</label>
+        <select id="cKind">
+          <option value="h">Биіктік h, м</option>
+          <option value="t">Түсу уақыты t, с</option>
+          <option value="v">Соңғы жылдамдық v, м/с</option>
+        </select>
+        <label for="cVal">Мәні</label>
+        <input type="number" id="cVal" value="20" min="0" step="any">
+        <label for="cPlanet">Аспан денесі</label>
+        <select id="cPlanet"></select>
+        <div class="steps num" id="cOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="view" id="view-lab">
+  <h2>Виртуалды зертхана</h2>
+  <div class="lab">
+    <div class="sheet controls">
+      <div class="field">
+        <label for="lH">Биіктік H <output id="lHo" class="num">20 м</output></label>
+        <input type="range" id="lH" min="1" max="100" step="1" value="20">
+      </div>
+      <div class="field">
+        <label for="lPlanet">Аспан денесі</label>
+        <select id="lPlanet"></select>
+      </div>
+      <div class="field">
+        <span class="flabel">Режим</span>
+        <div class="seg" role="group" aria-label="Режим">
+          <button id="mOne" aria-pressed="true">Бір дене</button>
+          <button id="mTwo" aria-pressed="false">Салыстыру</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lA"><span><span class="dot" style="background:var(--amber);color:var(--amber)"></span>Дене A</span></label>
+        <select id="lA"></select>
+      </div>
+      <div class="field" id="fieldB" hidden>
+        <label for="lB"><span><span class="dot" style="background:var(--cyan);color:var(--cyan)"></span>Дене B</span></label>
+        <select id="lB"></select>
+      </div>
+      <div class="field">
+        <label class="switch"><input type="checkbox" id="lAir" checked> Ауа кедергісі</label>
+        <div class="hint" id="airHint">Өшірсең — вакуум (Ньютон түтігі).</div>
+      </div>
+      <div class="field">
+        <label for="lStrobe">Стробоскоп</label>
+        <select id="lStrobe">
+          <option value="0">Өшірулі</option>
+          <option value="0.05">әр 0,05 с</option>
+          <option value="0.1" selected>әр 0,1 с</option>
+          <option value="0.2">әр 0,2 с</option>
+          <option value="0.5">әр 0,5 с</option>
+          <option value="1">әр 1 с</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="flabel">Ойнату жылдамдығы</span>
+        <div class="seg" role="group" aria-label="Ойнату жылдамдығы" id="speedSeg">
+          <button data-s="0.1" aria-pressed="false">0,1×</button>
+          <button data-s="0.25" aria-pressed="false">0,25×</button>
+          <button data-s="0.5" aria-pressed="false">0,5×</button>
+          <button data-s="1" aria-pressed="true">1×</button>
+        </div>
+      </div>
+      <div class="btns" style="margin-top:6px">
+        <button class="btn primary" id="lRun">Түсіру</button>
+        <button class="btn" id="lReset">Басынан</button>
+      </div>
+    </div>
+
+    <div class="chamber"><canvas id="labCv" aria-label="Тәжірибе камерасы"></canvas></div>
+
+    <div class="right">
+      <div class="sheet">
+        <table class="readouts" aria-live="off">
+          <thead><tr><th>Дене</th><th>t, с</th><th>h, м</th><th>v, м/с</th><th>a, м/с²</th></tr></thead>
+          <tbody id="rBody"></tbody>
+        </table>
+        <div class="chart-box">
+          <h4>Биіктіктің уақытқа тәуелділігі h(t)</h4>
+          <canvas id="chH"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4>Жылдамдықтың уақытқа тәуелділігі v(t)</h4>
+          <canvas id="chV"></canvas>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="view" id="view-journal">
+  <h2>Өлшеу журналы: g-ны анықтау</h2>
+  <p class="lead" style="margin-bottom:22px">Әр биіктіктен денені түсіріп, түсу уақытын өлшейміз. Әр өлшеуден g = 2h/t² есептеледі, ал h пен t² графигінің еңісі g/2-ге тең.</p>
+  <div class="journal">
+    <div class="sheet">
+      <div class="field"><label for="jH">Биіктік h, м</label><input type="number" id="jH" value="10" min="0.2" max="500" step="0.1"></div>
+      <div class="field"><label for="jPlanet">Аспан денесі</label><select id="jPlanet"></select></div>
+      <div class="field"><label for="jBody">Дене</label><select id="jBody"></select></div>
+      <div class="field"><label class="switch"><input type="checkbox" id="jAir"> Ауа кедергісі</label></div>
+      <div class="field"><label for="jTimer">Уақытты өлшеу құралы</label>
+        <select id="jTimer">
+          <option value="gate">Фотодатчик (±0,001 с)</option>
+          <option value="hand">Қол секундомері</option>
+        </select>
+        <div class="hint">Қол секундомерінде адамның реакция уақытының кездейсоқ қатесі қосылады.</div>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="jAdd">Өлшеу жасау</button>
+        <button class="btn sm" id="jSeries">5 биіктік сериясы</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="btns">
+        <button class="btn sm" id="jCsv">Excel-ге жүктеу (CSV)</button>
+        <button class="btn sm" id="jCopy">Кестені көшіру</button>
+        <button class="btn sm" id="jClear">Тазалау</button>
+      </div>
+      <div class="hint" id="jMsg" aria-live="polite"></div>
+    </div>
+    <div>
+      <div id="jEmpty" class="empty">Журнал бос. Сол жақтан «Өлшеу жасау» батырмасын бас немесе зертханадағы нәтижені журналға қос.</div>
+      <div id="jFull" hidden>
+        <div class="table-scroll sheet" style="padding:0">
+          <table class="data">
+            <thead><tr><th>№</th><th>Дене</th><th>Аспан денесі</th><th>Ауа</th><th>h, м</th><th>t, с</th><th>t², с²</th><th>g = 2h/t², м/с²</th><th></th></tr></thead>
+            <tbody id="jBodyT"></tbody>
+          </table>
+        </div>
+        <div class="summary" id="jSum"></div>
+        <div class="sheet">
+          <h4>h пен t² графигі</h4>
+          <canvas id="fitChart"></canvas>
+          <p class="muted" id="fitText" style="font-size:.93rem;margin:.6em 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKSHEET ============ -->
+<section class="view" id="view-work">
+  <div class="worksheet">
+    <h2>Зертханалық жұмыс: еркін түсу үдеуін анықтау</h2>
+    <div class="sheet">
+      <dl class="kv">
+        <dt>Мақсаты</dt><dd>Еркін түсетін дененің қозғалысын зерттеу, түсу уақытын өлшеу арқылы еркін түсу үдеуін анықтау және ауа кедергісінің әсерін бағалау.</dd>
+        <dt>Сынып</dt><dd>7–10 сынып (кинематика бөлімі)</dd>
+        <dt>Құралдар</dt><dd>«Галилей мұнарасы» виртуалды зертханасы, PhET «Projectile Motion» симуляциясы, MS Excel немесе Google Sheets</dd>
+        <dt>Уақыты</dt><dd>40 минут</dd>
+      </dl>
+    </div>
+    <div class="sheet">
+      <h3>Жұмыс барысы</h3>
+      <ol>
+        <li>«Зертхана» бөлімінде аспан денесі ретінде Жерді, денеге болат шарды таңда. Ауа кедергісін өшір.</li>
+        <li>Биіктікті 5 м етіп қойып, «Түсіру» батырмасын бас. Түсу уақыты мен соғылу жылдамдығын жаз.</li>
+        <li>«Журналға қосу» батырмасымен нәтижені өлшеу журналына енгіз. Тәжірибені 10, 20, 40 және 80 м биіктіктен қайтала.</li>
+        <li>«Өлшеу журналы» бөлімінде әр өлшеу үшін g = 2h/t² мәнін және орташа g-ны қара. h(t²) графигінің түзу екеніне көз жеткіз.</li>
+        <li>Уақыт өлшеу құралын «Қол секундомері» етіп ауыстырып, 5 өлшеу жаса. Салыстырмалы қате қалай өзгерді?</li>
+        <li>«Салыстыру» режимінде қауырсын мен болат шарды алдымен ауада, кейін вакуумда түсір. Айырмашылықты түсіндір.</li>
+        <li>Кестені Excel-ге жүктеп, h пен t² бойынша нүктелік диаграмма тұрғыз да, сызықтық трендтің еңісін 2-ге көбейт.</li>
+      </ol>
+    </div>
+    <div class="sheet">
+      <h3>PhET симуляциясымен салыстыру</h3>
+      <p>Colorado университетінің PhET «Projectile Motion» симуляциясында «Lab» экранын аш. Зеңбіректі тігінен төмен бұрып (−90°), бастапқы жылдамдықты ең аз мәнге қой және биіктікті өзгерт. Уақыт пен биіктікті симуляцияның өлшегіш құралымен оқып, нәтижені біздің зертхананың нәтижесімен салыстыр. «Air Resistance» белгісі ауа кедергісін қосады.</p>
+      <div class="btns"><a class="btn" href="https://phet.colorado.edu/en/simulations/projectile-motion" target="_blank" rel="noopener">PhET симуляциясын ашу</a></div>
+    </div>
+    <div class="sheet">
+      <h3>Бақылау сұрақтары</h3>
+      <ol>
+        <li>Неліктен вакуумда барлық дене бірдей үдеумен түседі?</li>
+        <li>h пен t² графигі неге түзу болады? Оның еңісі нені білдіреді?</li>
+        <li>Қол секундомерімен өлшегенде қате неге көбейеді? Қатені қалай азайтуға болады?</li>
+        <li>Неліктен парашютшінің жылдамдығы белгілі бір мәннен аспайды?</li>
+        <li>Айда 20 м биіктіктен түскен дененің түсу уақыты Жердегіден неше есе ұзақ?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="view-quiz">
+  <div class="quiz">
+    <h2>Өзіңді тексер</h2>
+    <div class="sheet" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="view-about">
+  <h2>Жоба туралы</h2>
+  <div class="cols">
+    <div class="sheet prose">
+      <p><b>«Галилей мұнарасы»</b> — еркін түсу қозғалысын зерттеуге арналған қазақ тіліндегі виртуалды зертхана. Ресурс «Ақпараттық-коммуникациялық технологиялар» пәні бойынша жобалық жұмыс ретінде әзірленді.</p>
+      <p><b>Мақсатты аудитория:</b> 7–10 сынып оқушылары, физика мұғалімдері, педагогикалық практикадағы студенттер.</p>
+      <p><b>Шешетін мәселе:</b> мектептерде еркін түсуді дәл өлшеуге арналған фотодатчик пен вакуум түтігі сирек кездеседі, ал PhET сияқты симуляциялар толық қазақ тілінде емес және өлшеу журналын жүргізуге бейімделмеген.</p>
+      <p><b>Технологиялар:</b> HTML5 Canvas, CSS, JavaScript; деректерді өңдеу — MS Excel; салыстыру — PhET; ЖИ — Claude (код жобасы мен мәтінді редакциялау, барлық нәтиже қолмен тексерілді).</p>
+    </div>
+    <div class="sheet prose">
+      <p><b>Қауіпсіздік және құпиялылық.</b> Сайт тіркелуді сұрамайды, жеке деректер жинамайды. Өлшеу журналы мен тест нәтижесі тек сіздің браузеріңізде сақталады. Сыртқы кітапханалар мен жарнама жоқ; қаріптер файлдың ішіне енгізілген, сондықтан сайт интернетсіз де ашылады.</p>
+      <p><b>Авторлық құқық.</b> Барлық сурет пен анимация кодпен салынған. Физикалық мәндер ашық ғылыми дереккөздерден алынды: NASA планеталар туралы деректері, NIST тұрақтылар анықтамалығы, PhET симуляциялары.</p>
+      <p><b>Жетекшілері:</b> PhD, аға оқытушы Авдрасоль С.; магистр, оқытушы Ахмадиева Б.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:26px">Жоба тобы</h3>
+  <div class="team">
+    <div data-i="01"><b>Әбен Айқын</b><span>Топ жетекшісі: идея, теория мазмұны</span></div>
+    <div data-i="02"><b>Мамыт Арман</b><span>Симуляцияның физикалық моделі, бағдарламалау</span></div>
+    <div data-i="03"><b>Махмут Диас</b><span>Дизайн, графиктер мен анимация</span></div>
+    <div data-i="04"><b>Муратбек Әділет</b><span>Өлшеу журналы, Excel, тестілеу</span></div>
+    <div data-i="05"><b>Мухаметнұр Ақжол</b><span>Тест, құжаттама, презентация</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Абай атындағы Қазақ ұлттық педагогикалық университеті, Математика және физика факультеті, Физика кафедрасы. Алматы, 2026.</div></footer>
+
+<script src="js/utils.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
