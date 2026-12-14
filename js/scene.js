@@ -50,7 +50,7 @@ const hero=(()=>{
     c.fillStyle='#0A0820';c.fillRect(0,gy,w,h-gy);
     const gl=c.createLinearGradient(0,gy,0,gy+3);gl.addColorStop(0,'rgba(255,190,120,.7)');gl.addColorStop(1,'rgba(255,190,120,0)');c.fillStyle=gl;c.fillRect(0,gy,w,3);
     // tower
-    const small=w<820;const tw=Math.min(w*.07,h*.09),th=h*(small?.5:.62),tx=small?w*.58:w*.66,tilt=.07;
+    const small=w<900;const tw=Math.min(w*.07,h*.09),th=h*(small?.42:.62),tx=small?w*.8:w*.66,tilt=.07;
     tower(c,tx,gy,th,tw,tilt);
     const topX=tx+Math.sin(tilt)*th*.88+Math.cos(tilt)*tw*.5+34,topY=gy-Math.cos(tilt)*th*.88+12,D=gy-10-topY;
     // phase
